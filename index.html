@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jam Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <h1 id="nomeStudioTopo">Jam Studio</h1>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="agenda">Agenda</button>
+        <button class="nav-btn" data-tab="clientes">Clientes</button>
+        <button class="nav-btn" data-tab="servicos">Serviços</button>
+        <button class="nav-btn" data-tab="financeiro">Financeiro</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Sistema de gestão</span>
+          <h2 id="nomeStudioHero">Jam Studio</h2>
+          <p>Controle clientes, serviços, agenda e resultados da semana em um só lugar.</p>
+        </div>
+        <div class="hero-chip" id="heroStatusChip">Agenda leve</div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="tab-content active" id="dashboardTab">
+        <div class="card dashboard-top-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Dashboard semanal</h3>
+              <p class="muted">Selecione uma data para analisar a semana inteira.</p>
+            </div>
+
+            <div class="week-selector">
+              <label for="semanaDashboard">Semana de referência</label>
+              <input type="date" id="semanaDashboard">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Identidade do estúdio</h3>
+              <p class="muted">Altere o nome que aparece no sistema.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="nomeStudioInput">Nome do estúdio</label>
+              <input type="text" id="nomeStudioInput" placeholder="Ex.: Jam Studio">
+            </div>
+          </div>
+
+          <button id="btnSalvarNomeStudio">Salvar nome do estúdio</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card metric-card">
+            <span class="card-label">Clientes</span>
+            <strong id="totalClientes">0</strong>
+            <small>Total cadastrado</small>
+          </div>
+
+          <div class="card metric-card">
+            <span class="card-label">Atendimentos</span>
+            <strong id="agendamentosSemana">0</strong>
+            <small>Na semana</small>
+          </div>
+
+          <div class="card metric-card">
+            <span class="card-label">Faturamento</span>
+            <strong id="faturamentoSemanal">R$ 0,00</strong>
+            <small>Semana selecionada</small>
+          </div>
+
+          <div class="card metric-card">
+            <span class="card-label">Lucro</span>
+            <strong id="lucroSemanal">R$ 0,00</strong>
+            <small>Semana selecionada</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid two-columns">
+          <div class="card circle-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Ocupação da agenda</h3>
+                <p class="muted">Baseada em 10 atendimentos por semana</p>
+              </div>
+              <span class="badge" id="statusAgenda">Leve</span>
+            </div>
+
+            <div class="circle-wrap">
+              <div class="grafico-circular" id="graficoCircularAgenda">
+                <div class="grafico-interno">
+                  <strong id="porcentagemAgenda">0%</strong>
+                </div>
+              </div>
+            </div>
+
+            <p class="circle-caption" id="textoAgenda">Agenda leve</p>
+          </div>
+
+          <div class="card circle-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Meta semanal</h3>
+                <p class="muted">Defina quanto quer faturar por semana</p>
+              </div>
+            </div>
+
+            <div class="meta-box">
+              <input type="number" id="metaSemanalInput" placeholder="Ex.: 1200">
+              <button id="btnSalvarMeta" class="btn-secondary">Salvar meta</button>
+            </div>
+
+            <div class="circle-wrap">
+              <div class="grafico-circular faturamento" id="graficoCircularFaturamento">
+                <div class="grafico-interno">
+                  <strong id="porcentagemMeta">0%</strong>
+                </div>
+              </div>
+            </div>
+
+            <p class="circle-caption" id="textoMeta">Meta ainda não definida</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid two-columns">
+          <div class="card">
+            <div class="card-header-row">
+              <h3>Próximos atendimentos da semana</h3>
+            </div>
+            <ul id="listaProximosAgendamentos" class="clean-list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3>Resumo rápido</h3>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Meta semanal</span>
+                <strong id="metaSemanalResumo">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Falta para bater a meta</span>
+                <strong id="faltanteMeta">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-item">
+                <span>Ticket médio</span>
+                <strong id="ticketMedio">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENDA -->
+      <section class="tab-content" id="agendaTab">
+        <div class="agenda-box">
+          <div class="agenda-header">
+            <div>
+              <h2>Agenda aberta</h2>
+              <p class="agenda-sub">Veja horários livres e ocupados do dia</p>
+            </div>
+
+            <div class="agenda-filtro">
+              <label for="dataAgendaVisual">Data da agenda</label>
+              <input type="date" id="dataAgendaVisual">
+            </div>
+          </div>
+
+          <div id="agendaVisual" class="agenda-visual"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Novo agendamento</h3>
+            <span class="badge soft">Agenda</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="clienteAgendamento">Cliente</label>
+              <select id="clienteAgendamento">
+                <option value="">Selecione a cliente</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="servicoAgendamento">Serviço</label>
+              <select id="servicoAgendamento">
+                <option value="">Selecione o serviço</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="data">Data</label>
+              <input type="date" id="data">
+            </div>
+
+            <div class="field">
+              <label for="horario">Horário</label>
+              <select id="horario">
+                <option value="">Selecione o horário</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="valorAgendamento">Valor cobrado</label>
+              <input type="number" id="valorAgendamento" placeholder="Ex.: 120">
+            </div>
+
+            <div class="field">
+              <label for="custoAgendamento">Custo do atendimento</label>
+              <input type="number" id="custoAgendamento" placeholder="Ex.: 20">
+            </div>
+          </div>
+
+          <button id="btnAgendar">Salvar agendamento</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Todos os agendamentos</h3>
+          </div>
+          <ul id="listaAgendamentos" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- CLIENTES -->
+      <section class="tab-content" id="clientesTab">
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Novo cliente</h3>
+            <span class="badge soft">Cadastro</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" placeholder="Nome da cliente">
+            </div>
+
+            <div class="field">
+              <label for="telefone">Telefone</label>
+              <input type="text" id="telefone" placeholder="Telefone">
+            </div>
+          </div>
+
+          <button id="btnCadastrar">Cadastrar cliente</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Clientes cadastradas</h3>
+          </div>
+          <ul id="listaClientes" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section class="tab-content" id="servicosTab">
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Novo serviço</h3>
+            <span class="badge soft">Catálogo</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="nomeServico">Nome do serviço</label>
+              <input type="text" id="nomeServico" placeholder="Ex.: Volume brasileiro">
+            </div>
+
+            <div class="field">
+              <label for="valorServico">Valor padrão</label>
+              <input type="number" id="valorServico" placeholder="Ex.: 150">
+            </div>
+
+            <div class="field">
+              <label for="custoServico">Custo padrão</label>
+              <input type="number" id="custoServico" placeholder="Ex.: 25">
+            </div>
+          </div>
+
+          <button id="btnCadastrarServico">Cadastrar serviço</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Serviços cadastrados</h3>
+          </div>
+          <ul id="listaServicos" class="clean-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Horários de atendimento</h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="horaInicio">Hora inicial</label>
+              <input type="time" id="horaInicio">
+            </div>
+
+            <div class="field">
+              <label for="horaFim">Hora final</label>
+              <input type="time" id="horaFim">
+            </div>
+
+            <div class="field">
+              <label for="intervaloAtendimento">Intervalo em minutos</label>
+              <input type="number" id="intervaloAtendimento" placeholder="Ex.: 60">
+            </div>
+          </div>
+
+          <button id="btnSalvarHorario">Salvar horários</button>
+
+          <div class="inline-info">
+            <strong>Resumo:</strong>
+            <span id="resumoHorarios">Nenhum horário configurado ainda.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section class="tab-content" id="financeiroTab">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Financeiro da semana selecionada</h3>
+              <p class="muted">Usa a mesma semana do dashboard</p>
+            </div>
+          </div>
+
+          <div class="finance-grid">
+            <div class="finance-card">
+              <span>Entradas</span>
+              <strong id="financeEntradas">R$ 0,00</strong>
+            </div>
+
+            <div class="finance-card">
+              <span>Custos</span>
+              <strong id="financeCustos">R$ 0,00</strong>
+            </div>
+
+            <div class="finance-card">
+              <span>Lucro</span>
+              <strong id="financeLucro">R$ 0,00</strong>
+            </div>
+
+            <div class="finance-card">
+              <span>Atendimentos</span>
+              <strong id="financeQtd">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>Fechamento semanal</h3>
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-item">
+              <span>Semana analisada</span>
+              <strong id="financeSemanaTexto">-</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Meta semanal</span>
+              <strong id="financeMeta">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Resultado vs meta</span>
+              <strong id="financeResultadoMeta">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTÃO FLUTUANTE -->
+    <button id="fabNovoAgendamento" class="fab-btn" aria-label="Novo agendamento">+</button>
+
+    <!-- MENU RÁPIDO -->
+    <div id="fabMenu" class="fab-menu">
+      <button id="atalhoAgenda">Ir para Agenda</button>
+      <button id="atalhoNovoCliente">Novo Cliente</button>
+      <button id="atalhoNovoServico">Novo Serviço</button>
+      <button id="atalhoNovoAgendamento">Novo Agendamento</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
